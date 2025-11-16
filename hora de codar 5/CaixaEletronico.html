@@ -1,0 +1,148 @@
+<html>
+
+<head>
+
+	<script>
+
+		var saldo = 100.5; //Float
+		var nome = prompt("Qual o seu nome? ");
+
+		alert("Olá " + nome + " é um prazer ter você por aqui!");
+		function inicio() {
+
+			var escolha = parseInt(prompt('Selecione uma opção 1.) Saldo 2.) Extrato 3.) Saque 4.) Depósito 5.) Transferência 6.) Sair'));
+
+			switch (escolha) {
+				case 1:
+					ver_saldo();
+					break;
+
+				case 2:
+					ver_extrato();
+					break;
+
+				case 3:
+					fazer_saque();
+					break;
+
+				case 4:
+					fazer_deposito();
+					break;
+
+				case 5:
+					transferir();
+					break;
+
+				case 6:
+					sair();
+					break;
+
+				default:
+					erro();
+					break;
+			}
+		}
+
+		function ver_saldo() {
+			verificar_senha();
+
+			alert('Seu saldo atual é: ' + saldo);
+			inicio();
+		}
+
+		function fazer_deposito() {
+			verificar_senha();
+
+			var deposito = parseFloat(prompt('Qual o valor para depósito?'));
+			// Not a Number
+			if (isNaN(deposito) || deposito === '') {
+				alert('Por favor, informe um número:');
+				fazer_deposito();
+			} else if (deposito <= 0) {
+				alert("Operação não autorizada!");
+			} else {
+				saldo += deposito;
+
+				ver_saldo();
+			}
+		}
+
+		function fazer_saque() {
+			verificar_senha();
+
+			var saque = parseFloat(prompt('Qual o valor para saque?'));
+			if (isNaN(saque) || saque === '') {
+				alert('Por favor, informe um número:');
+				fazer_saque();
+			} else if (saque > saldo || saque <= 0) {
+				alert("Operação não autorizada.");
+			} else {
+				saldo -= saque;
+
+				ver_saldo();
+			}
+		}
+
+		function ver_extrato() {
+			verificar_senha();
+
+			alert("Mercado 13/10 -50R$ \nPadaria 15/10 -6R$");
+			inicio();
+		}
+
+		function transferir() {
+			verificar_senha();
+
+			do {
+				var conta = parseFloat(prompt("Qual o código da conta que deseja transferir?: "));
+				if (isNaN(conta) || conta === '') {
+					alert('Por favor, informe um número!');
+				}
+			} while (isNaN(conta) || conta === '');
+
+			var transferir = parseFloat(prompt("Qual valor deseja transferir?: "));
+
+			if (isNaN(transferir) || transferir === '') {
+				alert('Por favor, informe um número!');
+			} else if (transferir > saldo || transferir <= 0) {
+				alert("Operação não autorizada.");
+			} else {
+				saldo -= transferir;
+
+				ver_saldo();
+			}
+		}
+
+		function erro() {
+			alert('Por favor, informe um número entre 1 e 6');
+			inicio();
+		}
+
+		function verificar_senha() {
+			var senha = parseInt(prompt("Digite a senha: "));
+
+			if (senha != 3589) {
+				alert("Senha errada tente novamente!");
+				verificar_senha();
+			} 
+		}
+
+		function sair() {
+			var confirma = confirm('Você deseja sair?');
+			if (confirma) {
+				alert(nome +", foi um prazer ter você por aqui!");
+				window.close();
+			} else {
+				inicio();
+			}
+		}
+
+		inicio();
+	</script>
+</head>
+
+<body>
+
+</body>
+
+</html>
